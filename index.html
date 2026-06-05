@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Thank You Everyone ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#050510;
+overflow:hidden;
+color:white;
+height:100vh;
+}
+
+/* BACKGROUND */
+
+.bg{
+position:fixed;
+inset:0;
+overflow:hidden;
+z-index:-5;
+}
+
+.bg::before{
+content:"";
+position:absolute;
+width:500px;
+height:500px;
+background:#ff00ae;
+border-radius:50%;
+filter:blur(140px);
+top:-180px;
+left:-140px;
+opacity:.25;
+animation:move1 8s infinite alternate ease-in-out;
+}
+
+.bg::after{
+content:"";
+position:absolute;
+width:500px;
+height:500px;
+background:#00cfff;
+border-radius:50%;
+filter:blur(140px);
+bottom:-180px;
+right:-140px;
+opacity:.20;
+animation:move2 8s infinite alternate ease-in-out;
+}
+
+@keyframes move1{
+from{transform:translate(0,0);}
+to{transform:translate(70px,50px);}
+}
+
+@keyframes move2{
+from{transform:translate(0,0);}
+to{transform:translate(-70px,-50px);}
+}
+
+/* FLOATING */
+
+.float{
+position:absolute;
+font-size:1.7rem;
+opacity:.7;
+animation:float 12s linear infinite;
+}
+
+@keyframes float{
+from{
+transform:translateY(120vh);
+}
+to{
+transform:translateY(-120vh);
+}
+}
+
+/* START OVERLAY */
+
+#startOverlay{
+position:fixed;
+inset:0;
+background:#050510;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:99999;
+}
+
+.start-title{
+font-size:3rem;
+font-weight:800;
+margin-bottom:20px;
+background:linear-gradient(90deg,#ff4fd8,#ffd54a);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.start-sub{
+font-size:1.1rem;
+color:#ddd;
+margin-bottom:35px;
+}
+
+#startBtn{
+padding:18px 45px;
+font-size:1.15rem;
+border:none;
+border-radius:50px;
+background:linear-gradient(135deg,#ff00ae,#ff7b00);
+color:white;
+cursor:pointer;
+font-weight:600;
+box-shadow:0 0 30px rgba(255,0,174,.4);
+transition:.3s;
+}
+
+#startBtn:hover{
+transform:scale(1.06);
+}
+
+/* SCREEN */
+
+.screen{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+text-align:center;
+}
+
+.hidden{
+display:none !important;
+}
+
+/* MUSIC BUTTON */
+
+.music{
+position:fixed;
+top:15px;
+right:15px;
+width:55px;
+height:55px;
+border:none;
+border-radius:50%;
+background:linear-gradient(135deg,#ff00ae,#ff7b00);
+color:white;
+font-size:1.2rem;
+cursor:pointer;
+z-index:999;
+box-shadow:0 0 20px rgba(255,0,174,.5);
+}
+
+/* CLOCK */
+
+.clock{
+width:300px;
+height:300px;
+border-radius:50%;
+position:relative;
+background:radial-gradient(circle,#111 30%,#050510 70%);
+display:flex;
+justify-content:center;
+align-items:center;
+border:3px solid rgba(255,255,255,.08);
+box-shadow:
+0 0 30px rgba(255,0,174,.4),
+0 0 80px rgba(0,199,255,.15);
+}
+
+.num{
+position:absolute;
+font-size:18px;
+font-weight:600;
+color:white;
+}
+
+.n12{
+top:15px;
+left:50%;
+transform:translateX(-50%);
+}
+
+.n3{
+right:15px;
+top:50%;
+transform:translateY(-50%);
+}
+
+.n6{
+bottom:15px;
+left:50%;
+transform:translateX(-50%);
+}
+
+.n9{
+left:15px;
+top:50%;
+transform:translateY(-50%);
+}
+
+.hand{
+position:absolute;
+bottom:50%;
+left:50%;
+transform-origin:bottom;
+transform:translateX(-50%) rotate(0deg);
+border-radius:20px;
+transition:.1s linear;
+}
+
+.hour{
+width:6px;
+height:75px;
+background:#ff4fd8;
+z-index:3;
+}
+
+.minute{
+width:3px;
+height:105px;
+background:#00cfff;
+z-index:2;
+}
+
+.center-dot{
+position:absolute;
+width:16px;
+height:16px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 20px white;
+}
+
+.clock-text{
+margin-top:35px;
+font-size:1.4rem;
+font-weight:600;
+}
+
+/* THANK YOU */
+
+.midnight{
+font-size:4rem;
+font-weight:800;
+background:linear-gradient(90deg,#ff4fd8,#ffd54a);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:zoom 1s infinite alternate;
+}
+
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.08);}
+}
+
+/* MESSAGE */
+
+#celebrateScreen h1{
+font-size:3rem;
+margin-bottom:25px;
+}
+
+#celebrateScreen p{
+font-size:1.15rem;
+margin:10px 0;
+color:#ddd;
+line-height:1.8;
+}
+
+/* GIFT OPENING */
+
+.gift-box{
+width:180px;
+height:180px;
+position:relative;
+margin-bottom:30px;
+animation:giftFloat 2s infinite ease-in-out alternate;
+}
+
+@keyframes giftFloat{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-10px);
+}
+}
+
+.gift-body{
+width:180px;
+height:120px;
+background:linear-gradient(135deg,#ff006e,#ff7b00);
+border-radius:12px;
+position:absolute;
+bottom:0;
+}
+
+.gift-lid{
+width:200px;
+height:45px;
+background:linear-gradient(135deg,#ff4fd8,#ffd54a);
+position:absolute;
+top:20px;
+left:-10px;
+border-radius:12px;
+animation:openGift 3s infinite alternate;
+transform-origin:left;
+}
+
+@keyframes openGift{
+from{
+transform:rotate(0deg);
+}
+to{
+transform:rotate(-15deg);
+}
+}
+
+.ribbon-v{
+position:absolute;
+width:24px;
+height:180px;
+background:white;
+left:50%;
+transform:translateX(-50%);
+}
+
+.ribbon-h{
+position:absolute;
+width:180px;
+height:24px;
+background:white;
+top:70px;
+}
+
+/* PHOTOS */
+
+.photo-card{
+width:100%;
+max-width:260px;
+border-radius:25px;
+overflow:hidden;
+margin:18px 0;
+box-shadow:0 0 35px rgba(255,255,255,.15);
+animation:photoShow 1.2s ease;
+}
+
+.photo-card img{
+width:100%;
+display:block;
+}
+
+@keyframes photoShow{
+from{
+opacity:0;
+transform:scale(.7);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+/* SLIDES */
+
+.main{
+width:100%;
+max-width:900px;
+height:80vh;
+position:relative;
+overflow:hidden;
+border-radius:30px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+}
+
+.slide{
+position:absolute;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:40px;
+text-align:center;
+animation:fade 1s ease;
+}
+
+.slide.active{
+display:flex;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:scale(.95);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+.slide h1{
+font-size:2.7rem;
+margin-bottom:25px;
+}
+
+.slide p{
+font-size:1.15rem;
+line-height:2;
+color:#ddd;
+max-width:700px;
+}
+
+/* MEMORY GLIMPSES */
+
+.memory-strip{
+display:flex;
+gap:15px;
+margin-top:35px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.memory{
+padding:14px 22px;
+border-radius:18px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(10px);
+border:1px solid rgba(255,255,255,.08);
+font-size:1rem;
+color:#fff;
+animation:memoryGlow 2s infinite alternate;
+}
+
+@keyframes memoryGlow{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-6px);
+}
+}
+
+/* FINAL END */
+
+.final-ending{
+position:relative;
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+overflow:hidden;
+background:linear-gradient(to bottom,#02020a,#050510);
+}
+
+.stars{
+position:absolute;
+inset:0;
+
+background-image:
+radial-gradient(white 1px, transparent 1px),
+radial-gradient(white 1px, transparent 1px),
+radial-gradient(white 1px, transparent 1px);
+
+background-size:
+120px 120px,
+180px 180px,
+250px 250px;
+
+opacity:.6;
+
+animation:starsMove 30s linear infinite;
+}
+
+@keyframes starsMove{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(40px);
+}
+}
+
+.moon{
+position:absolute;
+top:70px;
+right:80px;
+
+width:110px;
+height:110px;
+
+border-radius:50%;
+
+background:#fff5c4;
+
+box-shadow:
+0 0 40px rgba(255,245,196,.8),
+0 0 80px rgba(255,245,196,.4);
+
+animation:moonGlow 3s infinite alternate;
+}
+
+@keyframes moonGlow{
+from{
+transform:scale(1);
+}
+to{
+transform:scale(1.06);
+}
+}
+
+.ending-title{
+font-size:3rem;
+margin-bottom:20px;
+z-index:2;
+
+background:linear-gradient(90deg,#ffffff,#ffd54a);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.ending-text{
+font-size:1.3rem;
+color:#ddd;
+margin-bottom:35px;
+z-index:2;
+}
+
+.ending-last{
+font-size:1.8rem;
+font-weight:600;
+color:white;
+z-index:2;
+margin-bottom:40px;
+}
+
+/* REPLAY BUTTON */
+
+.replay-btn{
+padding:16px 38px;
+border:none;
+border-radius:50px;
+font-size:1rem;
+font-weight:600;
+cursor:pointer;
+background:linear-gradient(135deg,#ff00ae,#ff7b00);
+color:white;
+box-shadow:0 0 25px rgba(255,0,174,.5);
+transition:.3s;
+z-index:2;
+}
+
+.replay-btn:hover{
+transform:scale(1.06);
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+.clock{
+width:240px;
+height:240px;
+}
+
+.midnight{
+font-size:3rem;
+}
+
+.slide h1{
+font-size:2rem;
+}
+
+.slide p{
+font-size:1rem;
+}
+
+.photo-card{
+max-width:220px;
+}
+
+.memory{
+font-size:.9rem;
+padding:12px 16px;
+}
+
+.moon{
+width:80px;
+height:80px;
+top:50px;
+right:30px;
+}
+
+.ending-title{
+font-size:2rem;
+}
+
+.ending-text{
+font-size:1rem;
+}
+
+.ending-last{
+font-size:1.3rem;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- START -->
+
+<div id="startOverlay">
+
+<h1 class="start-title">
+A Small Return Gift ❤️
+</h1>
+
+<p class="start-sub">
+For everyone who made this birthday unforgettable ✨
+</p>
+
+<button id="startBtn">
+Open Gift 🎁
+</button>
+
+</div>
+
+<div class="bg"></div>
+
+<div class="float" style="left:10%;">🎂</div>
+<div class="float" style="left:25%;">✨</div>
+<div class="float" style="left:45%;">❤️</div>
+<div class="float" style="left:70%;">🌸</div>
+<div class="float" style="left:85%;">🎉</div>
+
+<button class="music" id="musicBtn">🎵</button>
+
+<!-- AUDIO -->
+
+<audio id="music" loop>
+<source src="https://files.catbox.moe/y0amw4.mp3" type="audio/mp3">
+</audio>
+
+<!-- CLOCK -->
+
+<div class="screen" id="clockScreen">
+
+<div class="clock">
+
+<div class="num n12">12</div>
+<div class="num n3">3</div>
+<div class="num n6">6</div>
+<div class="num n9">9</div>
+
+<div class="hand hour" id="hourHand"></div>
+<div class="hand minute" id="minuteHand"></div>
+
+<div class="center-dot"></div>
+
+</div>
+
+<div class="clock-text">
+Waiting For 12:00 AM ⏳
+</div>
+
+</div>
+
+<!-- THANK YOU -->
+
+<div class="screen hidden" id="midnightScreen">
+
+<div class="midnight">
+THANK YOU ❤️
+</div>
+
+</div>
+
+<!-- GIFT MESSAGE -->
+
+<div class="screen hidden" id="celebrateScreen">
+
+<div class="gift-box">
+
+<div class="gift-lid"></div>
+
+<div class="gift-body"></div>
+
+<div class="ribbon-v"></div>
+
+<div class="ribbon-h"></div>
+
+</div>
+
+<h1>Thank You Everyone ❤️</h1>
+
+<p>
+Every birthday wish, message and call made my day truly special ✨
+</p>
+
+<p>
+This little surprise is my return gift for all your love 🌸
+</p>
+
+<p>
+You all made this birthday unforgettable 😊
+</p>
+
+</div>
+
+<!-- PHOTOS -->
+
+<div class="screen hidden" id="photoScreen">
+
+<div class="photo-card">
+<img src="https://i.postimg.cc/sX8N0Yfg/mannbirthday.png">
+</div>
+
+<div class="photo-card">
+<img src="https://i.postimg.cc/C5FvzcKj/mannbirthday1.png">
+</div>
+
+</div>
+
+<!-- SLIDES -->
+
+<div class="screen hidden" id="slidesScreen">
+
+<div class="main">
+
+<div class="slide active">
+
+<h1>Every Wish Mattered ❤️</h1>
+
+<p>
+Even a small birthday wish can make someone smile for the whole day ✨
+</p>
+
+<div class="memory-strip">
+
+<div class="memory">📞 Calls</div>
+
+<div class="memory">💬 Messages</div>
+
+<div class="memory">🎂 Wishes</div>
+
+</div>
+
+</div>
+
+<div class="slide">
+
+<h1>Grateful Beyond Words 🌸</h1>
+
+<p>
+Thank you for remembering me and making my birthday beautiful 😊
+</p>
+
+<div class="memory-strip">
+
+<div class="memory">✨ Happiness</div>
+
+<div class="memory">🌙 Memories</div>
+
+<div class="memory">❤️ Love</div>
+
+</div>
+
+</div>
+
+<div class="slide">
+
+<h1>Your Presence Is A Gift ✨</h1>
+
+<p>
+Messages, calls and wishes became the best part of my birthday 🎂
+</p>
+
+<div class="memory-strip">
+
+<div class="memory">🎁 Best Gift</div>
+
+<div class="memory">🌸 Beautiful Day</div>
+
+<div class="memory">😊 Forever Memory</div>
+
+</div>
+
+</div>
+
+<div class="slide">
+
+<h1>THANK YOU ❤️</h1>
+
+<p>
+This birthday became unforgettable because of all of you ✨
+<br><br>
+Stay happy always 🌙
+<br><br>
+See you next birthday 🎉
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FINAL ENDING -->
+
+<div class="screen hidden" id="endingScreen">
+
+<div class="final-ending">
+
+<div class="stars"></div>
+
+<div class="moon"></div>
+
+<h1 class="ending-title">
+Some birthdays end...
+</h1>
+
+<p class="ending-text">
+But memories never do ❤️
+</p>
+
+<p class="ending-last">
+Good Night 🌙
+</p>
+
+<button class="replay-btn" onclick="location.reload()">
+View Again ❤️
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+const startBtn = document.getElementById("startBtn");
+const startOverlay = document.getElementById("startOverlay");
+
+const clockScreen = document.getElementById("clockScreen");
+const midnightScreen = document.getElementById("midnightScreen");
+const celebrateScreen = document.getElementById("celebrateScreen");
+const photoScreen = document.getElementById("photoScreen");
+const slidesScreen = document.getElementById("slidesScreen");
+const endingScreen = document.getElementById("endingScreen");
+
+const hourHand = document.getElementById("hourHand");
+const minuteHand = document.getElementById("minuteHand");
+
+/* START */
+
+startBtn.addEventListener("click", async () => {
+
+startOverlay.style.display = "none";
+
+/* MUSIC FROM 1:40 */
+
+try{
+
+music.currentTime = 100;
+
+await music.play();
+
+}catch(error){
+
+console.log(error);
+
+}
+
+/* CLOCK START */
+
+let minuteDeg = 330;
+let hourDeg = 357.5;
+
+hourHand.style.transform =
+`translateX(-50%) rotate(${hourDeg}deg)`;
+
+minuteHand.style.transform =
+`translateX(-50%) rotate(${minuteDeg}deg)`;
+
+/* CLOCK MOVE */
+
+let totalSteps = 60;
+let currentStep = 0;
+
+let clockMove = setInterval(() => {
+
+currentStep++;
+
+minuteDeg += 0.5;
+hourDeg += 0.041;
+
+minuteHand.style.transform =
+`translateX(-50%) rotate(${minuteDeg}deg)`;
+
+hourHand.style.transform =
+`translateX(-50%) rotate(${hourDeg}deg)`;
+
+/* WHEN REACH 12 */
+
+if(currentStep >= totalSteps){
+
+clearInterval(clockMove);
+
+minuteHand.style.transform =
+`translateX(-50%) rotate(360deg)`;
+
+hourHand.style.transform =
+`translateX(-50%) rotate(360deg)`;
+
+/* FLOW */
+
+setTimeout(() => {
+
+clockScreen.classList.add("hidden");
+midnightScreen.classList.remove("hidden");
+
+setTimeout(() => {
+
+midnightScreen.classList.add("hidden");
+celebrateScreen.classList.remove("hidden");
+
+setTimeout(() => {
+
+celebrateScreen.classList.add("hidden");
+photoScreen.classList.remove("hidden");
+
+setTimeout(() => {
+
+photoScreen.classList.add("hidden");
+slidesScreen.classList.remove("hidden");
+
+startSlides();
+
+},7000);
+
+},5000);
+
+},3500);
+
+},800);
+
+}
+
+},100);
+
+});
+
+/* SLIDES */
+
+function startSlides(){
+
+const slides = document.querySelectorAll(".slide");
+
+let current = 0;
+
+const slideInterval = setInterval(() => {
+
+slides[current].classList.remove("active");
+
+current++;
+
+if(current >= slides.length){
+
+clearInterval(slideInterval);
+
+slidesScreen.classList.add("hidden");
+
+endingScreen.classList.remove("hidden");
+
+/* MUSIC FADE */
+
+let fadeAudio = setInterval(() => {
+
+if(music.volume > 0.05){
+
+music.volume -= 0.05;
+
+}else{
+
+music.volume = 0;
+
+clearInterval(fadeAudio);
+
+}
+
+},300);
+
+return;
+
+}
+
+slides[current].classList.add("active");
+
+},6000);
+
+}
+
+/* MUSIC BUTTON */
+
+musicBtn.onclick = async () => {
+
+if(music.paused){
+
+await music.play();
+musicBtn.innerHTML = "🎵";
+
+}else{
+
+music.pause();
+musicBtn.innerHTML = "🔇";
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
